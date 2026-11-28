@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen supervisado</title>
+<style>
+  :root { --rojo:#a4161a; --gris:#f3f4f6; --txt:#1f2937; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Segoe UI, Arial, sans-serif; color:var(--txt); background:var(--gris); }
+  header { background:var(--rojo); color:#fff; padding:14px 24px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:2px 0 0; font-size:13px; opacity:.9; }
+  main { max-width:820px; margin:24px auto; padding:0 16px; }
+  section { background:#fff; border-radius:10px; padding:24px; box-shadow:0 1px 4px rgba(0,0,0,.12); display:none; }
+  section.activa { display:block; }
+  h2 { margin-top:0; font-size:18px; }
+  label { display:block; margin:10px 0 4px; font-weight:600; font-size:14px; }
+  input[type=text] { width:100%; padding:9px; border:1px solid #cbd5e1; border-radius:6px; font-size:15px; }
+  .consent { background:var(--gris); border-radius:8px; padding:14px 16px; font-size:14px; line-height:1.5; max-height:300px; overflow:auto; }
+  .consent ul { margin:6px 0 6px 18px; padding:0; }
+  button { background:var(--rojo); color:#fff; border:0; border-radius:6px; padding:11px 18px; font-size:15px; cursor:pointer; margin-top:14px; }
+  button.sec { background:#475569; }
+  button:disabled { background:#cbd5e1; cursor:not-allowed; }
+  .ok { color:#15803d; font-weight:600; }
+  .mal { color:#b91c1c; font-weight:600; }
+  .barra { height:12px; background:#e5e7eb; border-radius:6px; overflow:hidden; margin-top:6px; }
+  .barra div { height:100%; width:0; background:#16a34a; transition:width .1s; }
+  video.vista { width:160px; height:120px; background:#000; border-radius:6px; display:none; margin-top:10px; }
+  #reloj { font-size:44px; font-weight:700; text-align:center; margin:6px 0; font-variant-numeric:tabular-nums; }
+  #rec { display:inline-block; color:#b91c1c; font-weight:700; }
+  #rec::before { content:"\25CF "; animation:parp 1s infinite; }
+  @keyframes parp { 50% { opacity:.2; } }
+  .aviso { background:#fef3c7; border:1px solid #f59e0b; border-radius:8px; padding:10px 14px; font-size:14px; margin-top:12px; }
+  .alerta { background:#fee2e2; border:1px solid #ef4444; border-radius:8px; padding:10px 14px; font-size:14px; margin-top:12px; display:none; }
+  small { color:#64748b; }
+  ol li { margin:6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="hTitulo">Examen supervisado</h1>
+  <p id="hSub"></p>
+</header>
+<main>
+
+<!-- 1. CONSENTIMIENTO -->
+<section id="s1" class="activa">
+  <h2>1. Consentimiento informado</h2>
+  <div class="consent">
+    <p><b>Finalidad.</b> Verificar la integridad del examen final. Durante la prueba se grabará la <b>pantalla completa</b>, el <b>audio del micrófono</b> y la <b>imagen de la cámara</b> de su equipo (su rostro y lo que se vea en su entorno), y se llevará un registro de eventos (por ejemplo, si se interrumpe la grabación o se apaga la cámara o el micrófono).</p>
+    <p><b>Qué no se hace.</b> No se instala ningún programa, no se accede a sus archivos, no se aplica reconocimiento facial ni análisis automático de su imagen, y no se graba nada fuera del tiempo del examen. Procure estar en un lugar donde no aparezcan datos de otras personas. La grabación se ve en todo momento: el navegador muestra un aviso de que se está compartiendo la pantalla.</p>
+    <p><b>Envío automático.</b> Mientras dure el examen, la grabación se envía en bloques a una carpeta privada de Google Drive del docente. Usted no puede ver ni modificar esa carpeta.</p>
+    <p><b>Quién accede.</b> Únicamente el docente del curso. El video y el registro solo se usarán para verificar posibles irregularidades en esta evaluación y no se compartirán con terceros ni se publicarán.</p>
+    <p><b>Conservación.</b> Se conservarán hasta que se cierre el proceso de notas y los trámites de reclamación del periodo, y luego se eliminarán.</p>
+    <p><b>Sus derechos.</b> Conforme a la Ley 1581 de 2012 (protección de datos personales), usted puede conocer, actualizar, rectificar y solicitar la supresión de sus datos, y revocar esta autorización escribiendo al docente.</p>
+    <p><b>Importante.</b> Esta herramienta no bloquea otros programas: graba y deja evidencia. Debe tener solo el examen y esta página abiertos, sin ayuda de otras personas ni de herramientas no autorizadas.</p>
+  </div>
+  <label for="nombre">Nombre completo</label>
+  <input type="text" id="nombre" autocomplete="off">
+  <label for="codigo">Código estudiantil</label>
+  <input type="text" id="codigo" autocomplete="off">
+  <label for="grupo">Curso y grupo</label>
+  <select id="grupo" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px;background:#fff;">
+    <option value="">Seleccione su curso...</option>
+    <option>Teoría del Estado e Ideas Políticas 0241506A</option>
+    <option>Teoría del Estado e Ideas Políticas 0251506A</option>
+    <option>Ciencia Política y Gobierno Municipal 0241803A</option>
+    <option>Ciencia Política y Gobierno Municipal 0241803B</option>
+    <option>Hermenéutica y Argumentación 0243305A</option>
+    <option>Hermenéutica y Argumentación 0243305B</option>
+  </select>
+  <label style="margin-top:16px;font-weight:400;">
+    <input type="checkbox" id="acepto"> He leído la información anterior y autorizo de forma libre, previa y expresa la grabación de mi pantalla, mi audio y mi imagen (cámara) durante el examen.
+  </label>
+  <div id="errConsent" class="alerta"></div>
+  <button id="btnConsent">Continuar</button>
+</section>
+
+<!-- 2. PREPARACION -->
+<section id="s2">
+  <h2>2. Preparación del equipo</h2>
+  <ol>
+    <li>Use Chrome o Edge en un computador (no celular).</li>
+    <li>Pulse el botón y <b>permita el micrófono y la cámara</b>. Debe verse usted en el recuadro, con el rostro visible y buena luz.</li>
+    <li>Cuando el navegador lo pida, elija la pestaña <b>«Pantalla completa»</b> (toda la pantalla), no una ventana ni una pestaña. Si no lo hace, no podrá continuar.</li>
+    <li>Hable unas palabras y compruebe que la barra de abajo se mueve.</li>
+  </ol>
+  <button id="btnPerm">Activar micrófono y compartir pantalla</button>
+  <p>Cámara: <span id="estCam" class="mal">sin verificar</span><br>
+     Micrófono: <span id="estMic" class="mal">sin verificar</span><br>
+     Pantalla: <span id="estPant" class="mal">sin verificar</span></p>
+  <video id="vista" class="vista" autoplay muted playsinline></video>
+  <div class="barra"><div id="nivel"></div></div>
+  <small>Nivel de audio del micrófono</small>
+  <div id="errPrep" class="alerta"></div>
+  <div class="aviso">Duración: <b id="durTxt"></b> minutos. Al pulsar «Iniciar examen» comienza la grabación y el reloj. Se abrirá el examen en otra pestaña; <b>deje esta pestaña abierta</b> hasta terminar.</div>
+  <button id="btnInicio" disabled>Iniciar examen</button>
+</section>
+
+<!-- 3. EXAMEN EN CURSO -->
+<section id="s3">
+  <h2>3. Examen en curso <span id="rec">GRABANDO</span></h2>
+  <div id="reloj">--:--</div>
+  <p style="text-align:center;margin:0;">Tiempo restante</p>
+  <p style="text-align:center;margin:0;"><video id="vista2" class="vista" autoplay muted playsinline></video></p>
+  <div id="alertaGrab" class="alerta"></div>
+  <p id="estSubida" style="display:none;text-align:center;font-size:13px;color:#15803d;">Esperando la primera copia en el servidor...</p>
+  <p style="text-align:center;">
+    <button id="btnAbrir" class="sec">Abrir el examen</button>
+    <button id="btnReanudar" class="sec" style="display:none;">Volver a compartir pantalla</button>
+    <button id="btnCam" class="sec" style="display:none;">Reactivar cámara</button>
+  </p>
+  <div class="aviso">Mantenga esta pestaña abierta, comparta toda la pantalla y no apague el micrófono. Al terminar de responder y enviar el examen en la plataforma, vuelva aquí y pulse «Finalizar».</div>
+  <p style="text-align:center;"><button id="btnFin">Finalizar y generar archivos</button></p>
+</section>
+
+<!-- 4. ENTREGA -->
+<section id="s4">
+  <h2>4. Entrega de la grabación</h2>
+  <p id="resumen"></p>
+  <div id="progresoBox" style="display:none;">
+    <div class="barra" style="height:22px;"><div id="progBarra" style="background:#16a34a;"></div></div>
+    <p id="progTxt" style="text-align:center;font-weight:600;margin:8px 0;"></p>
+    <p style="text-align:center;"><small>No cierre ni recargue esta página hasta que aparezca «Entrega completa».</small></p>
+  </div>
+  <p id="introDescarga">Se descargaron en su equipo los siguientes archivos. Si no se descargaron, use los botones:</p>
+  <div id="enlaces"></div>
+  <div class="aviso" id="guiaManual">
+    <b>Qué hacer ahora:</b>
+    <ol>
+      <li>Entre a UVirtual, a la tarea de entrega de la grabación del examen.</li>
+      <li>Suba el archivo de <b>video (.webm)</b> y el archivo de <b>registro (.txt)</b>.</li>
+      <li>No cierre esta página hasta confirmar que subió los archivos.</li>
+    </ol>
+    La entrega de la grabación es parte del examen. Sin ella la prueba no se considera válida.
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ============ CONFIGURACION (edite estos valores) ============ */
+const EXAMENES = {
+  "0241506A": { id: 95399, abre: "2026-12-09T10:00-05:00", cierra: "2026-12-09T11:30-05:00" },
+  "0251506A": { id: 95400, abre: "2026-12-01T18:00-05:00", cierra: "2026-12-01T19:30-05:00" },
+  "0241803A": { id: 95401, abre: "2026-12-09T14:00-05:00", cierra: "2026-12-09T15:30-05:00" },
+  "0241803B": { id: 95402, abre: "2026-12-07T14:00-05:00", cierra: "2026-12-07T15:30-05:00" },
+  "0243305A": { id: 95403, abre: "2026-11-30T10:00-05:00", cierra: "2026-11-30T11:30-05:00" },
+  "0243305B": { id: 95404, abre: "2026-12-10T08:00-05:00", cierra: "2026-12-10T09:30-05:00" }
+};
+function examenDe(){ const g=(alumno.grupo||'').split(' ').pop(); return EXAMENES[g]; }
+function ventana(){ const e=examenDe(); if(!e||!e.abre) return {ok:true};
+  const a=new Date(e.abre).getTime(), c=new Date(e.cierra).getTime(), n=Date.now();
+  const f=d=>new Date(d).toLocaleString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  if(n<a) return {ok:false,msg:'Su examen abre el '+f(a)+' (hora de Colombia). Puede dejar listos los permisos; el botón se habilita a esa hora.'};
+  if(n>c) return {ok:false,msg:'La ventana de este examen cerró el '+f(c)+'. Comuníquese con el docente.'};
+  return {ok:true}; }
+function urlDeExamen(){ const e=examenDe(); return e ? 'https://uvirtual.ufpso.edu.co/mod/quiz/view.php?id='+e.id : CONFIG.urlExamen; }
+const CONFIG = {
+  titulo: "Examen final",
+  curso: "Curso del docente",
+  docente: "Dayron Reyes",
+  duracionMin: 50,
+  urlExamen: "https://uvirtual.ufpso.edu.co/",
+  urlSubida: "https://script.google.com/macros/s/AKfycbzv6fpdTSjI6NN4JO0D_NMC1LiZ8IDt1u1QaKbn4dHXm7kEeLUfR-LfGKANK1r6vfTV/exec",      // URL de la aplicacion web de Apps Script (vea Apps_Script_Recepcion.gs). Vacio = el estudiante descarga y sube a mano.
+  token: "VLqeh-9I-rDxgNIjIdAm8RKW",  // debe ser igual al TOKEN del script
+  subirCadaSeg: 120,  // cada cuantos segundos se envia un bloque al servidor
+  camara: true,      // grabar tambien la camara del estudiante
+  camKbps: 120,      // calidad de la camara (se graba en baja resolucion)
+  videoKbps: 250,    // calidad de video de pantalla (menos = archivo mas liviano)
+  audioKbps: 32,
+  fps: 5,
+  maxAncho: 1280
+};
+/* =============================================================== */
+
+const $ = id => document.getElementById(id);
+$('hTitulo').textContent = CONFIG.titulo;
+$('hSub').textContent = CONFIG.curso + " | Docente: " + CONFIG.docente;
+$('durTxt').textContent = CONFIG.duracionMin;
+
+let micStream=null, pantStream=null, recorder=null, segmentos=[], mime="";
+let camStream=null, camRecorder=null, camSegs=[];
+let eventos=[], tInicio=0, finExamen=0, temporizador=null, audioCtx=null, analizador=null;
+let segundosVoz=0, segundosTotales=0, enCurso=false, finalizado=false, medidor=null;
+const alumno = {};
+
+function log(tipo, detalle) {
+  const ahora = new Date();
+  eventos.push({ hora: ahora.toISOString(), seg: tInicio ? Math.round((Date.now()-tInicio)/1000) : 0, tipo, detalle: detalle||"" });
+}
+function mostrar(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('activa'));
+  $(id).classList.add('activa');
+  window.scrollTo(0,0);
+}
+function limpio(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'_').replace(/^_+|_+$/g,''); }
+
+/* ---- 1. Consentimiento ---- */
+function validarFormulario() {
+  const faltan = [];
+  if ($('nombre').value.trim().length < 4) faltan.push('el nombre completo');
+  if ($('codigo').value.trim().length < 5) faltan.push('el código estudiantil');
+  if (!$('grupo').value) faltan.push('el curso y grupo');
+  if (!$('acepto').checked) faltan.push('marcar la casilla de autorización');
+  return faltan;
+}
+$('btnConsent').onclick = () => {
+  const faltan = validarFormulario();
+  const e = $('errConsent');
+  if (faltan.length) { e.style.display = 'block'; e.textContent = 'Falta: ' + faltan.join(', ') + '.'; return; }
+  e.style.display = 'none';
+  alumno.nombre = $('nombre').value.trim();
+  alumno.codigo = $('codigo').value.trim();
+  alumno.grupo  = $('grupo').value.trim();
+  alumno.consentimiento = new Date().toISOString();
+  log('consentimiento', 'Aceptado por el estudiante');
+  mostrar('s2');
+};
+
+/* ---- 2. Permisos ---- */
+setInterval(()=>{ if($('s2') && $('s2').classList.contains('activa')) revisarListo(); },1000);
+function errPrep(msg){ const e=$('errPrep'); e.style.display=msg?'block':'none'; e.textContent=msg||''; }
+function tipoSoportado() {
+  const cand = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  return cand.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+}
+async function pedirPantalla() {
+  const s = await navigator.mediaDevices.getDisplayMedia({
+    video: { frameRate: CONFIG.fps, width: { max: CONFIG.maxAncho }, displaySurface: 'monitor' },
+    audio: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'exclude', monitorTypeSurfaces: 'include'
+  });
+  const st = s.getVideoTracks()[0].getSettings();
+  if (st.displaySurface && st.displaySurface !== 'monitor') {
+    s.getTracks().forEach(t=>t.stop());
+    throw new Error('Debe compartir la PANTALLA COMPLETA, no una ventana ni una pestaña. Intente de nuevo.');
+  }
+  return s;
+}
+function conectarPantalla(s) {
+  pantStream = s;
+  s.getVideoTracks()[0].addEventListener('ended', () => {
+    if (!enCurso || finalizado) return;
+    log('CRITICO', 'Se detuvo el uso compartido de pantalla');
+    $('alertaGrab').style.display='block';
+    $('alertaGrab').textContent='Se detuvo la pantalla compartida. Pulse «Volver a compartir pantalla» de inmediato; esta interrupción queda registrada.';
+    $('btnReanudar').style.display='inline-block';
+    cerrarSegmento();
+  });
+}
+function conectarMic(s) {
+  micStream = s;
+  const tr = s.getAudioTracks()[0];
+  tr.addEventListener('mute',  () => { if(enCurso) log('AVISO','Micrófono silenciado por el sistema'); });
+  tr.addEventListener('unmute',() => { if(enCurso) log('info','Micrófono activo de nuevo'); });
+  tr.addEventListener('ended', () => {
+    if (!enCurso || finalizado) return;
+    log('CRITICO','El micrófono se desconectó o se apagó');
+    $('alertaGrab').style.display='block';
+    $('alertaGrab').textContent='El micrófono se desconectó. Revíselo y avise al docente; el evento quedó registrado.';
+  });
+  $('estMic').textContent = 'conectado (hable para comprobar el nivel)'; $('estMic').className = 'ok';
+  audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  const src = audioCtx.createMediaStreamSource(s);
+  analizador = audioCtx.createAnalyser(); analizador.fftSize = 512;
+  src.connect(analizador);
+  const buf = new Uint8Array(analizador.fftSize);
+  clearInterval(medidor);
+  medidor = setInterval(() => {
+    analizador.getByteTimeDomainData(buf);
+    let max=0; for (const v of buf) max=Math.max(max, Math.abs(v-128));
+    const nivel = Math.min(100, max*2.2);
+    $('nivel').style.width = nivel+'%';
+    if (nivel>12 && $('estMic').textContent.indexOf('conectado')===0) { $('estMic').textContent='funciona (se detecta sonido)'; }
+    if (enCurso) { segundosTotales += .1; if (nivel>18) segundosVoz += .1; }
+  }, 100);
+}
+function conectarCam(s) {
+  camStream = s;
+  $('vista').srcObject = s; $('vista').style.display = 'block';
+  $('estCam').textContent = 'funciona'; $('estCam').className = 'ok';
+  s.getVideoTracks()[0].addEventListener('ended', () => {
+    if (!enCurso || finalizado) return;
+    log('CRITICO', 'La cámara se desconectó o se apagó');
+    cerrarCam();
+    $('alertaGrab').style.display = 'block';
+    $('alertaGrab').textContent = 'La cámara se apagó. Pulse «Reactivar cámara» de inmediato; el evento queda registrado.';
+    $('btnCam').style.display = 'inline-block';
+  });
+}
+function revisarListo(){
+  const v=ventana();
+  $('btnInicio').disabled = !(v.ok && pantStream && micStream && (!CONFIG.camara || camStream));
+  let av=$('avisoHora'); if(!av){ av=document.createElement('p'); av.id='avisoHora'; av.style.cssText='color:#b45309;font-size:14px;'; $('btnInicio').parentNode.insertBefore(av,$('btnInicio')); }
+  av.textContent=v.ok?'':v.msg;
+}
+
+$('btnPerm').onclick = async () => {
+  errPrep('');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || !window.MediaRecorder) {
+    return errPrep('Este navegador no es compatible. Use Chrome o Edge en un computador.');
+  }
+  try {
+    if (!micStream) {
+      const s = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation:true, noiseSuppression:false },
+        video: CONFIG.camara ? { width:{ ideal:320 }, height:{ ideal:240 }, frameRate:{ ideal:5 } } : false
+      });
+      conectarMic(new MediaStream(s.getAudioTracks()));
+      if (CONFIG.camara) conectarCam(new MediaStream(s.getVideoTracks()));
+    }
+    if (!pantStream || pantStream.getVideoTracks()[0].readyState!=='live') conectarPantalla(await pedirPantalla());
+    $('estPant').textContent='pantalla completa compartida'; $('estPant').className='ok';
+    if (audioCtx.state==='suspended') audioCtx.resume();
+    revisarListo();
+  } catch (e) {
+    errPrep(e.name==='NotAllowedError' ? 'No se concedió el permiso. Sin micrófono y pantalla completa no es posible hacer el examen.' : e.message);
+  }
+};
+
+/* ---- Subida automatica (Apps Script -> Drive) ---- */
+let pend = {}, seqPorSeg = {}, cola = [], enviando = false, perdidos = [], subidos = 0, bloqueaSalida = false, timerSubida = null;
+let bytesTotales = 0, bytesSubidos = 0, ultimoError = '';
+function actualizarProgreso(fin) {
+  const pct = bytesTotales ? Math.min(100, Math.round(bytesSubidos/bytesTotales*100)) : 0;
+  const el = $('progBarra'); if (!el) return;
+  el.style.width = (fin ? 100 : pct) + '%';
+  $('progTxt').textContent = fin ? 'Entrega completa (100%)' : 'Subiendo la grabación: ' + pct + '%  (' + (bytesSubidos/1048576).toFixed(1) + ' de ' + (bytesTotales/1048576).toFixed(1) + ' MB)';
+}
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+const pad4 = n => String(n).padStart(4,'0');
+function aBase64(blob) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => { const s = String(fr.result); res(s.slice(s.indexOf(';base64,') + 8)); };
+    fr.onerror = rej;
+    fr.readAsDataURL(blob);
+  });
+}
+async function subir(t) {
+  try {
+    const datos = await aBase64(t.blob);
+    const r = await fetch(CONFIG.urlSubida, { method:'POST',
+      body: JSON.stringify({ token: CONFIG.token, carpeta: limpio(alumno.grupo.split(' ').pop())+'_'+limpio(alumno.codigo)+'_'+limpio(alumno.nombre), archivo: t.archivo, mime: t.mime, datos }) });
+    const j = await r.json();
+    if (!j.ok) { ultimoError = 'El servidor respondió: ' + (j.error || 'error'); return false; }
+    return true;
+  } catch (e) { ultimoError = 'Sin conexión con el servidor (' + e.message + ')'; return false; }
+}
+async function procesarCola() {
+  if (enviando) return;
+  enviando = true;
+  while (cola.length) {
+    const t = cola[0];
+    t.intentos = (t.intentos||0) + 1;
+    if (await subir(t)) {
+      cola.shift(); subidos++; bytesSubidos += t.blob.size; actualizarProgreso(false);
+      const el = $('estSubida'); if (el) el.textContent = 'Última copia segura en el servidor: ' + new Date().toLocaleTimeString();
+    } else {
+      log('AVISO', 'Falló el envío de ' + t.archivo + ' (intento ' + t.intentos + '): ' + ultimoError);
+      if (t.intentos >= (finalizado ? 3 : 6)) { perdidos.push(cola.shift()); }
+      else await dormir(4000 * t.intentos);
+    }
+  }
+  enviando = false;
+}
+function encolar() {
+  if (!CONFIG.urlSubida) return;
+  Object.keys(pend).forEach(k => {
+    if (!pend[k].length) return;
+    const blob = new Blob(pend[k], { type: mime || 'video/webm' });
+    pend[k] = [];
+    bytesTotales += blob.size;
+    seqPorSeg[k] = (seqPorSeg[k]||0) + 1;
+    cola.push({ archivo: k + '_' + pad4(seqPorSeg[k]) + '.part', blob, mime: mime || 'video/webm' });
+  });
+  procesarCola();
+}
+
+/* ---- 3. Grabacion ---- */
+function abrirSegmento() {
+  mime = tipoSoportado();
+  const stream = new MediaStream([...pantStream.getVideoTracks(), ...micStream.getAudioTracks()]);
+  const opts = { videoBitsPerSecond: CONFIG.videoKbps*1000, audioBitsPerSecond: CONFIG.audioKbps*1000 };
+  if (mime) opts.mimeType = mime;
+  recorder = new MediaRecorder(stream, opts);
+  const seg = { partes: [], inicio: new Date().toISOString(), blob: null };
+  segmentos.push(seg);
+  const idx = segmentos.length;
+  recorder.ondataavailable = e => {
+    if (e.data && e.data.size) {
+      seg.partes.push(e.data);
+      if (CONFIG.urlSubida) (pend['s'+idx] = pend['s'+idx] || []).push(e.data);
+    }
+  };
+  recorder.onstop = () => { seg.blob = new Blob(seg.partes, { type: mime || 'video/webm' }); seg.fin = new Date().toISOString(); };
+  recorder.start(10000);
+  log('info','Segmento de grabación #'+segmentos.length+' iniciado');
+}
+function abrirCam() {
+  if (!CONFIG.camara || !camStream) return;
+  const cand = ['video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm'];
+  const m = cand.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const opts = { videoBitsPerSecond: CONFIG.camKbps*1000 };
+  if (m) opts.mimeType = m;
+  camRecorder = new MediaRecorder(camStream, opts);
+  const seg = { partes: [], blob: null };
+  camSegs.push(seg);
+  const idx = camSegs.length;
+  camRecorder.ondataavailable = e => {
+    if (e.data && e.data.size) {
+      seg.partes.push(e.data);
+      if (CONFIG.urlSubida) (pend['c'+idx] = pend['c'+idx] || []).push(e.data);
+    }
+  };
+  camRecorder.onstop = () => { seg.blob = new Blob(seg.partes, { type: m || 'video/webm' }); };
+  camRecorder.start(10000);
+  log('info','Segmento de cámara #'+idx+' iniciado');
+}
+function cerrarCam() {
+  if (camRecorder && camRecorder.state!=='inactive') { try { camRecorder.stop(); } catch(e){} }
+}
+function cerrarSegmento() {
+  if (recorder && recorder.state!=='inactive') { try { recorder.stop(); } catch(e){} }
+}
+function actualizarReloj() {
+  const resta = Math.max(0, Math.round((finExamen-Date.now())/1000));
+  $('reloj').textContent = String(Math.floor(resta/60)).padStart(2,'0')+':'+String(resta%60).padStart(2,'0');
+  if (resta <= 300) $('reloj').style.color = '#b91c1c';
+  if (resta === 0) finalizar(true);
+}
+
+$('btnInicio').onclick = () => {
+  tInicio = Date.now(); finExamen = tInicio + CONFIG.duracionMin*60000; enCurso = true;
+  log('inicio','Inicio del examen y de la grabación');
+  abrirSegmento();
+  abrirCam();
+  if (camStream) { $('vista2').srcObject = camStream; $('vista2').style.display = 'inline-block'; }
+  mostrar('s3');
+  temporizador = setInterval(actualizarReloj, 500); actualizarReloj();
+  if (CONFIG.urlSubida) { bloqueaSalida = true; timerSubida = setInterval(encolar, CONFIG.subirCadaSeg*1000); $('estSubida').style.display = 'block'; }
+  window.open(urlDeExamen(), '_blank');
+};
+$('btnAbrir').onclick = () => { log('info','Reabrió el enlace del examen'); window.open(urlDeExamen(), '_blank'); };
+$('btnReanudar').onclick = async () => {
+  try {
+    conectarPantalla(await pedirPantalla());
+    abrirSegmento();
+    $('alertaGrab').style.display='none'; $('btnReanudar').style.display='none';
+    log('info','Pantalla compartida de nuevo');
+  } catch (e) { alert(e.message); }
+};
+
+$('btnCam').onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video:{ width:{ ideal:320 }, height:{ ideal:240 }, frameRate:{ ideal:5 } }, audio:false });
+    conectarCam(s);
+    $('vista2').srcObject = s;
+    abrirCam();
+    $('btnCam').style.display = 'none';
+    if ($('btnReanudar').style.display === 'none') $('alertaGrab').style.display = 'none';
+    log('info','Cámara reactivada');
+  } catch (e) { alert('No se pudo activar la cámara: ' + e.message); }
+};
+
+/* eventos de la pagina (informativos) */
+document.addEventListener('visibilitychange', () => {
+  if (enCurso && !finalizado) log('info', document.hidden ? 'Esta pestaña pasó a segundo plano' : 'Volvió a esta pestaña');
+});
+document.addEventListener('paste', () => { if (enCurso) log('info','Pegado en la página de control'); });
+window.addEventListener('beforeunload', e => { if ((enCurso && !finalizado) || bloqueaSalida) { e.preventDefault(); e.returnValue=''; } });
+
+/* ---- 4. Finalizar ---- */
+$('btnFin').onclick = () => {
+  if (confirm('¿Ya envió el examen en la plataforma? Al finalizar se detiene la grabación.')) finalizar(false);
+};
+function descargar(nombre, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  return url;
+}
+function finalizar(porTiempo) {
+  if (finalizado) return;
+  finalizado = true; enCurso = false;
+  clearInterval(temporizador); clearInterval(medidor);
+  log('fin', porTiempo ? 'Terminó el tiempo' : 'Finalizó el estudiante');
+  cerrarSegmento();
+  cerrarCam();
+  [...(pantStream?pantStream.getTracks():[]), ...(micStream?micStream.getTracks():[]), ...(camStream?camStream.getTracks():[])].forEach(t=>t.stop());
+  setTimeout(generarArchivos, 1500);
+  mostrar('s4');
+  $('resumen').textContent = 'Generando archivos, espere unos segundos...';
+}
+async function generarArchivos() {
+  const auto = !!CONFIG.urlSubida;
+  clearInterval(timerSubida);
+  const base = 'Examen_' + limpio(alumno.codigo) + '_' + limpio(alumno.nombre);
+  const enlaces = $('enlaces'); enlaces.innerHTML = '';
+  let totalMB = 0;
+  const linkLocal = (nombre, blob, tamano) => {
+    const url = auto ? URL.createObjectURL(blob) : descargar(nombre, blob);
+    enlaces.insertAdjacentHTML('beforeend', '<p><a href="'+url+'" download="'+nombre+'">Descargar '+nombre+(tamano?' ('+tamano+' MB)':'')+'</a></p>');
+  };
+  segmentos.forEach((s, i) => {
+    if (!s.blob) return;
+    totalMB += s.blob.size/1048576;
+    linkLocal(base + (segmentos.length>1 ? '_parte'+(i+1) : '') + '.webm', s.blob, (s.blob.size/1048576).toFixed(1));
+  });
+  camSegs.forEach((s, i) => {
+    if (!s.blob) return;
+    totalMB += s.blob.size/1048576;
+    linkLocal(base + '_camara' + (camSegs.length>1 ? '_parte'+(i+1) : '') + '.webm', s.blob, (s.blob.size/1048576).toFixed(1));
+  });
+  if (auto) {
+    enlaces.style.display = 'none'; $('introDescarga').style.display = 'none'; $('guiaManual').style.display = 'none';
+    $('progresoBox').style.display = 'block';
+    $('resumen').textContent = 'Enviando la grabación al servidor...';
+    encolar();
+    actualizarProgreso(false);
+  }
+  const duracionReal = Math.round(((Date.now()-tInicio))/60000);
+  const criticos = eventos.filter(e=>e.tipo==='CRITICO').length;
+  const txt = [
+    'REGISTRO DE EXAMEN SUPERVISADO',
+    'Curso: '+CONFIG.curso+' | '+CONFIG.titulo,
+    'Estudiante: '+alumno.nombre+' | Código: '+alumno.codigo+' | Grupo: '+alumno.grupo,
+    'Consentimiento aceptado: '+alumno.consentimiento,
+    'Inicio: '+new Date(tInicio).toISOString()+' | Duración real: '+duracionReal+' min (programada: '+CONFIG.duracionMin+')',
+    'Segmentos de pantalla: '+segmentos.length+' | Segmentos de cámara: '+camSegs.length+' | Eventos críticos: '+criticos,
+    'Tiempo con voz detectada: '+Math.round(segundosVoz)+' s de '+Math.round(segundosTotales)+' s',
+    'Navegador: '+navigator.userAgent,
+    '',
+    'EVENTOS:',
+    ...eventos.map(e => '['+e.hora+'] (+'+e.seg+'s) '+e.tipo+': '+e.detalle)
+  ].join('\n');
+  const blobTxt = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  linkLocal(base+'_registro.txt', blobTxt, '');
+  let resumen = 'Grabación terminada. Duración: <b>'+duracionReal+' min</b>. Tamaño total: <b>'+totalMB.toFixed(1)+' MB</b>. Interrupciones críticas registradas: <b>'+criticos+'</b>.';
+  if (auto) {
+    cola.push({ archivo: base+'_registro.txt', blob: blobTxt, mime: 'text/plain' });
+    bytesTotales += blobTxt.size;
+    procesarCola();
+    while (cola.length || enviando) { actualizarProgreso(false); await dormir(400); }
+    bloqueaSalida = false;
+    if (!perdidos.length) {
+      actualizarProgreso(true);
+      resumen += '<br><span class="ok">Entrega completa: su grabación y su registro ya están en el servidor del docente. Puede cerrar esta página.</span>';
+    } else {
+      $('progresoBox').style.display = 'none';
+      enlaces.style.display = 'block'; $('introDescarga').style.display = 'block'; $('guiaManual').style.display = 'block';
+      resumen += '<br><span class="mal">No se pudieron enviar '+perdidos.length+' bloque(s). Motivo: '+ultimoError+'. Descargue los archivos de abajo y súbalos a la tarea de UVirtual como se indica.</span>';
+      enlaces.querySelectorAll('a').forEach(a => a.click());
+    }
+  }
+  $('resumen').innerHTML = resumen;
+}
+</script>
+</body>
+</html>
