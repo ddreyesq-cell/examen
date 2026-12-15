@@ -148,9 +148,9 @@ const EXAMENES = {
   "0243305-APLAZADO": { id: 95630, abre: "2026-12-09T08:00-05:00", cierra: "2026-12-09T10:00:00-05:00" },
   "0243305B-APLAZADO": { id: 95404, abre: "2026-12-14T08:00-05:00", cierra: "2026-12-14T10:00:00-05:00" },
   "0243305A-APLAZADO": { id: 95403, abre: "2026-12-14T10:30-05:00", cierra: "2026-12-14T11:30:00-05:00" },
-  "HAB-CIENCIA-POLITICA": { id: 96171 },
-  "HAB-TEORIA-ESTADO": { id: 96174 },
-  "HAB-HERMENEUTICA": { id: 96170 }
+  "HAB-CIENCIA-POLITICA": { id: 96171, dur: 115 },
+  "HAB-TEORIA-ESTADO": { id: 96174, dur: 115 },
+  "HAB-HERMENEUTICA": { id: 96170, dur: 115 }
 };
 function examenDe(){ const g=(alumno.grupo||'').split(' ').pop(); return EXAMENES[g]; }
 function ventana(){ const e=examenDe(); if(!e||!e.abre) return {ok:true};
@@ -435,7 +435,7 @@ function actualizarReloj() {
 }
 
 $('btnInicio').onclick = () => {
-  tInicio = Date.now(); finExamen = tInicio + CONFIG.duracionMin*60000; enCurso = true;
+  tInicio = Date.now(); finExamen = tInicio + ((examenDe()&&examenDe().dur)||CONFIG.duracionMin)*60000; enCurso = true;
   log('inicio','Inicio del examen y de la grabación');
   abrirSegmento();
   abrirCam();
