@@ -150,7 +150,7 @@ const EXAMENES = {
   "0243305A-APLAZADO": { id: 95403, abre: "2026-12-14T10:30-05:00", cierra: "2026-12-14T11:30:00-05:00" },
   "HAB-CIENCIA-POLITICA": { id: 96171, abre: "2026-12-14T19:00-05:00", cierra: "2026-12-14T21:30:00-05:00" },
   "HAB-TEORIA-ESTADO": { id: 96174, abre: "2026-12-14T19:00-05:00", cierra: "2026-12-15T20:00:00-05:00" },
-  "HAB-HERMENEUTICA": { id: 96170, abre: "2026-12-14T19:00-05:00", cierra: "2026-12-14T21:30:00-05:00" }
+  "HAB-HERMENEUTICA": { id: 96170, abre: "2026-12-14T19:00-05:00", cierra: "2026-12-15T12:00:00-05:00" }
 };
 function examenDe(){ const g=(alumno.grupo||'').split(' ').pop(); return EXAMENES[g]; }
 function ventana(){ const e=examenDe(); if(!e||!e.abre) return {ok:true};
